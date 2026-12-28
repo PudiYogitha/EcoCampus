@@ -1,8 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, Clock3, Leaf, ListChecks } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ComplaintDetailsDialog } from "../components/admin/ComplaintTable.jsx";
 import StatCard from "../components/admin/StatCard.jsx";
-import { getComplaints, getDashboardStats, isUsingMockData } from "../services/adminService.js";
+import {
+  assignComplaintWorker,
+  getComplaints,
+  getDashboardStats,
+  isUsingMockData,
+} from "../services/adminService.js";
 
 const statCards = [
   { title: "Total issues", key: "total", icon: ListChecks, tone: "green" },
@@ -47,6 +53,12 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [statsWarning, setStatsWarning] = useState("");
+  const [selectedComplaint, setSelectedComplaint] = useState(null);
+  const [assigningWorkerId, setAssigningWorkerId] = useState(null);
+  const closeSelectedComplaint = useCallback(
+    () => setSelectedComplaint(null),
+    [],
+  );
 
   useEffect(() => {
     let active = true;
@@ -92,6 +104,31 @@ export default function AdminDashboard() {
     day: "numeric",
     year: "numeric",
   }).format(new Date());
+
+  async function handleAssignWorker(complaint, worker) {
+    const id = complaint.id ?? complaint._id;
+    if (!id) throw new Error("This complaint has no ID and cannot be updated.");
+    setAssigningWorkerId(id);
+    try {
+      const updated = await assignComplaintWorker(id, worker);
+      const assignedWorker = updated?.assignedWorker ?? worker;
+      setComplaints((current) =>
+        current.map((item) =>
+          String(item.id ?? item._id) === String(id)
+            ? { ...item, assignedWorker }
+            : item,
+        ),
+      );
+      setSelectedComplaint((current) =>
+        current && String(current.id ?? current._id) === String(id)
+          ? { ...current, assignedWorker }
+          : current,
+      );
+      return assignedWorker;
+    } finally {
+      setAssigningWorkerId(null);
+    }
+  }
 
   return (
     <div className="space-y-7">
@@ -186,7 +223,14 @@ export default function AdminDashboard() {
                   {recentComplaints.map((complaint) => (
                     <tr className="hover:bg-slate-50/70" key={complaint.id ?? complaint._id}>
                       <td className="px-6 py-4 font-medium text-slate-800">
-                        {complaint.title || "Untitled complaint"}
+                        <button
+                          className="text-left font-semibold text-forest-700 underline-offset-4 transition hover:text-forest-900 hover:underline"
+                          onClick={() => setSelectedComplaint(complaint)}
+                          type="button"
+                        >
+                          <span className="sr-only">View issue details: </span>
+                          {complaint.title || "Untitled complaint"}
+                        </button>
                       </td>
                       <td className="px-6 py-4 text-sm text-slate-600">
                         {complaint.category || "—"}
@@ -210,7 +254,14 @@ export default function AdminDashboard() {
                 <article className="space-y-3 p-5" key={complaint.id ?? complaint._id}>
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-semibold text-slate-800">
-                      {complaint.title || "Untitled complaint"}
+                      <button
+                        className="text-left font-semibold text-forest-700 underline-offset-4 transition hover:text-forest-900 hover:underline"
+                        onClick={() => setSelectedComplaint(complaint)}
+                        type="button"
+                      >
+                        <span className="sr-only">View issue details: </span>
+                        {complaint.title || "Untitled complaint"}
+                      </button>
                     </h3>
                     <StatusBadge status={complaint.status} />
                   </div>
@@ -226,6 +277,18 @@ export default function AdminDashboard() {
           </>
         )}
       </section>
+      {selectedComplaint && (
+        <ComplaintDetailsDialog
+          key={selectedComplaint.id ?? selectedComplaint._id}
+          assigning={
+            assigningWorkerId ===
+            (selectedComplaint.id ?? selectedComplaint._id)
+          }
+          complaint={selectedComplaint}
+          onAssignWorker={handleAssignWorker}
+          onClose={closeSelectedComplaint}
+        />
+      )}
     </div>
   );
 }

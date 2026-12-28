@@ -210,6 +210,7 @@ export default function ComplaintTable({
       </section>
       {selectedComplaint && (
         <ComplaintDetailsDialog
+          key={selectedComplaint.id ?? selectedComplaint._id}
           assigning={
             assigningWorkerId ===
             (selectedComplaint.id ?? selectedComplaint._id)
@@ -223,7 +224,7 @@ export default function ComplaintTable({
   );
 }
 
-function ComplaintDetailsDialog({
+export function ComplaintDetailsDialog({
   complaint,
   onClose,
   onAssignWorker,

@@ -8,6 +8,7 @@ export const mockComplaints = [
     status: "Pending",
     reportedAt: "2026-03-18T09:30:00.000Z",
     assignedWorker: {
+      id: "worker-water-01",
       name: "Riley Morgan",
       role: "Facilities Technician",
       contact: "riley.morgan@ecocampus.example",
@@ -22,6 +23,7 @@ export const mockComplaints = [
     status: "In Progress",
     reportedAt: "2026-03-17T14:10:00.000Z",
     assignedWorker: {
+      id: "worker-electric-01",
       name: "Jordan Lee",
       role: "Electrical Technician",
       contact: "jordan.lee@ecocampus.example",
@@ -83,6 +85,60 @@ export const mockComplaints = [
     status: "Resolved",
     reportedAt: "2026-03-11T07:40:00.000Z",
     resolvedAt: "2026-03-13T16:00:00.000Z",
+  },
+];
+
+export const mockWorkers = [
+  {
+    id: "worker-water-01",
+    name: "Riley Morgan",
+    role: "Facilities Technician",
+    contact: "riley.morgan@ecocampus.example",
+    category: "Water Wastage",
+  },
+  {
+    id: "worker-electric-01",
+    name: "Jordan Lee",
+    role: "Electrical Technician",
+    contact: "jordan.lee@ecocampus.example",
+    category: "Electricity Wastage",
+  },
+  {
+    id: "worker-waste-01",
+    name: "Samira Nair",
+    role: "Waste Services Coordinator",
+    contact: "samira.nair@ecocampus.example",
+    category: "Waste Management",
+  },
+  {
+    id: "worker-green-01",
+    name: "Casey Example",
+    role: "Grounds Technician",
+    contact: "casey.example@ecocampus.example",
+    category: "Green Space Maintenance",
+  },
+];
+
+export const mockWorkerUpdates = [
+  {
+    id: "update-ec-1048-1",
+    workerId: "worker-water-01",
+    workerName: "Riley Morgan",
+    issueId: "EC-1048",
+    issueTitle: "Leaking tap outside the science labs",
+    message:
+      "Initial inspection is complete. A replacement washer has been requested.",
+    createdAt: "2026-03-19T13:15:00.000Z",
+  },
+  {
+    id: "update-ec-1047-1",
+    workerId: "worker-electric-01",
+    workerName: "Jordan Lee",
+    issueId: "EC-1047",
+    issueTitle: "Lights left on in empty lecture hall",
+    message:
+      "The lighting timer has been reset. I will check it again after the next class.",
+    createdAt: "2026-03-18T16:40:00.000Z",
   },
 ];
 

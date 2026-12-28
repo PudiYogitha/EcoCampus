@@ -6,6 +6,7 @@ import AdminSidebar from "./components/admin/AdminSidebar.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
 import ManageIssues from "./pages/ManageIssues.jsx";
 import SustainabilityTips from "./pages/SustainabilityTips.jsx";
+import Workers from "./pages/Workers.jsx";
 
 const Analytics = lazy(() => import("./pages/Analytics.jsx"));
 
@@ -64,6 +65,7 @@ export default function App() {
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="issues" element={<ManageIssues />} />
+        <Route path="workers" element={<Workers />} />
         <Route
           path="analytics"
           element={

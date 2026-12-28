@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   Leaf,
   LogOut,
+  UsersRound,
   X,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
@@ -13,6 +14,7 @@ const navigation = [
   { label: "Manage issues", to: "/admin/issues", icon: ClipboardList },
   { label: "Analytics", to: "/admin/analytics", icon: BarChart3 },
   { label: "Sustainability tips", to: "/admin/suggestions", icon: Leaf },
+  { label: "Workers & updates", to: "/admin/workers", icon: UsersRound },
 ];
 
 export default function AdminSidebar({ isOpen, onClose }) {

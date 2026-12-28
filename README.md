@@ -16,7 +16,7 @@ npm run dev
 
 Open the local URL printed by Vite. The admin pages are available at
 `/admin/dashboard`, `/admin/issues`, `/admin/analytics`, and
-`/admin/suggestions`.
+`/admin/suggestions`, and `/admin/workers`.
 
 Without a backend URL, the interface uses clearly labelled sample data and
 status changes stay in local mock data. To connect the API, create
@@ -49,3 +49,9 @@ Administrators can assign a worker from the issue details dialog. The frontend
 uses an `assignedWorker` object with `name`, `role`, and `contact` fields and
 sends it through `PUT /api/complaints/:id`; the backend must accept and return
 that assignment for it to persist outside demo mode.
+
+The Workers & updates page groups demo workers by issue category and previews
+issue handoffs and worker replies in memory (they reset on refresh). A real
+worker directory, assignment delivery, and worker-update inbox require backend
+routes; the page reports that these are unavailable when a live API URL is
+configured.
